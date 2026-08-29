@@ -1,0 +1,282 @@
+Here's the full corrected code:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Perfect Day</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg1: #ff9a9e;
+      --bg2: #fad0c4;
+      --bg3: #a18cd1;
+      --bg4: #fbc2eb;
+      --text: #2d2d2d;
+      --glass: rgba(255, 255, 255, 0.15);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text);
+      background: linear-gradient(-45deg, var(--bg1), var(--bg2), var(--bg3), var(--bg4));
+      background-size: 400% 400%;
+      animation: gradient 15s ease infinite;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    header {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      backdrop-filter: blur(6px);
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      color: white;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      animation: fadeUp 1.2s ease;
+    }
+
+    header p {
+      color: white;
+      font-size: 1.2rem;
+      margin-top: 1rem;
+      opacity: 0.9;
+      animation: fadeUp 1.6s ease;
+    }
+
+    .scroll {
+      margin-top: 2rem;
+      font-size: 2rem;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(10px); }
+    }
+
+    section {
+      padding: 80px 10%;
+    }
+
+    .glass {
+      background: var(--glass);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      transition: transform .4s ease, box-shadow .4s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .card span {
+      font-weight: 600;
+      color: #5a3e9c;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 16px;
+      transition: transform .4s ease;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05) rotate(1deg);
+    }
+
+    .music-player {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .music-player button {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 50px;
+      background: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .3s ease;
+    }
+
+    .music-player button:hover {
+      background: #5a3e9c;
+      color: white;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px;
+      color: white;
+      font-size: .9rem;
+    }
+
+    /* Floating elements */
+    .blob {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      filter: blur(60px);
+      z-index: -1;
+      animation: float 20s infinite ease-in-out;
+    }
+
+    .blob:nth-child(2) { top: 20%; left: 10%; animation-delay: -5s; }
+    .blob:nth-child(3) { top: 60%; right: 10%; animation-delay: -10s; }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(30px, -40px); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="blob"></div>
+  <div class="blob"></div>
+
+  <header>
+    <h1>My Perfect Day</h1>
+    <p>A little website dedicated to everything that makes me smile</p>
+    <div class="scroll">↓</div>
+  </header>
+
+  <section>
+    <div class="glass timeline">
+      <div class="card">
+        <h3><span>7:00 AM</span> - Sunrise &amp; Coffee</h3>
+        <p>Wake up early, open the window, and let the sun in. First cup of coffee while journaling 3 things I am grateful for.</p>
+      </div>
+      <div class="card">
+        <h3><span>10:00 AM</span> - Create &amp; Focus</h3>
+        <p>Work on a project I love. No rush. Just music.</p>
+      </div>
+      <div class="card">
+        <h3><span>2:00 PM</span> - Nature Walk</h3>
+        <p>Walk in a park, listen to birds, take photos. Phone on silent, just being present.</p>
+      </div>
+      <div class="card">
+        <h3><span>6:00 PM</span> - People I Love</h3>
+        <p>Dinner with friends or family. Laughing, sharing stories. Zero stress about tomorrow.</p>
+      </div>
+      <div class="card">
+        <h3><span>9:00 PM</span> - Sunset &amp; Music</h3>
+        <p>End the day with a playlist, a book, and watching the sky turn pink. Early night. Peaceful mind.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 style="text-align:center; margin-bottom:30px; color:white; font-size:2rem;">Little Joys Gallery</h2>
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=800" alt="nature">
+      <img src="https://images.unsplash.com/photo-1511920170033-f836924c348?q=80&w=800" alt="coffee">
+      <img src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?q=80&w=800" alt="sunset">
+      <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=800" alt="friends">
+    </div>
+  </section>
+
+  <section>
+    <div class="glass music-player">
+      <h2>My Perfect Day Playlist</h2>
+      <p>Press play and imagine this day with me</p>
+      <button onclick="alert('Connect your spotify or youtube link here!')">Play Music</button>
+    </div>
+  </section>
+
+  <footer>
+    Made with love. Edit the text and image to make it 100% yours 🫶
+  </footer>
+
+  <script>
+    // Subtle parallax on mouse move
+    document.addEventListener('mousemove', e => {
+      const cardsList = document.querySelectorAll('.card');
+      const x = e.clientX / window.innerWidth;
+      const y = e.clientY / window.innerHeight;
+      cardsList.forEach((b) => {
+        b.style.transform = `translate(${x * 40}px, ${y * 40}px)`;
+      });
+    });
+
+    // Fade in cards on scroll
+    const cards = document.querySelectorAll('.card');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = 1;
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.2 });
+
+    cards.forEach(c => {
+      c.style.opacity = 0;
+      c.style.transform = 'translateY(20px)';
+      c.style.transition = 'all .8s ease';
+      observer.observe(c);
+    });
+  </script>
+
+</body>
+</html>
+```
+
+The file is also available above for download.
